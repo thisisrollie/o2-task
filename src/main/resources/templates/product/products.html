@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Produkty zákazníka</title>
+</head>
+<body>
+
+<table>
+    <thead>
+    <tr>
+        <th>Produkt</th>
+        <th>Cena</th>
+        <th>Stav</th>
+        <th>Akcia</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.name()}">Product name</td>
+        <td th:text="${product.price()} + ' €'">Product price</td>
+        <td th:text="${product.status().name()}">Product status</td>
+        <td>
+            <button type="button"
+                    th:if="${product.status().name() == 'OFF'}"
+                    disabled>
+                Vypnuté
+            </button>
+
+            <form th:action="@{/products/{id}/disable(id=${product.id()})}"
+                  method="post"
+                  th:if="${product.status().name() == 'ON'}">
+                <button type="submit">Vypnúť</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
